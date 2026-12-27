@@ -1,0 +1,55 @@
+name: macOS
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Test and build on Apple Silicon
+    runs-on: macos-15
+    timeout-minutes: 60
+    env:
+      CARGO_INCREMENTAL: "0"
+      CARGO_BUILD_JOBS: "3"
+      MACOSX_DEPLOYMENT_TARGET: "14.0"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Inspect tracked files and bundle metadata
+        run: |
+          python3 scripts/check_public.py
+          bash -n scripts/build_app.sh
+          bash -n scripts/install_app.sh
+          plutil -lint Resources/Info.plist Resources/PrivacyInfo.xcprivacy
+      - name: Install the pinned Rust toolchain
+        run: |
+          version="$(awk -F '"' '/^channel = / {print $2}' rust-toolchain.toml)"
+          rustup toolchain install "$version" --profile minimal --component clippy,rustfmt
+          rustc --version
+      - name: Format and lint
+        run: |
+          cargo fmt --check
+          cargo clippy --locked --all-targets --all-features -- -D warnings
+      - name: Run tests without a device
+        run: cargo test --locked
+      - name: Build local bundles and verify their versions
+        run: |
+          bash scripts/build_app.sh
+          bash scripts/build_app.sh --preview
+          bash scripts/build_app.sh --device-preview
+          version="$(plutil -extract CFBundleShortVersionString raw Resources/Info.plist)"
+          for app in build/Tactpair*.app; do
+            executable="$(plutil -extract CFBundleExecutable raw "$app/Contents/Info.plist")"
+            "$app/Contents/MacOS/$executable" --version | grep -F "Tactpair $version "
+          done

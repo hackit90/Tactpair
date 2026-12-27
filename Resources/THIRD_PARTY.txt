@@ -1,0 +1,17 @@
+Tactpair uses the following components.
+
+Zed GPUI (gpui-pre 0.3.8), Copyright Zed Industries, Apache License 2.0.
+https://github.com/zed-industries/zed/tree/main/crates/gpui
+
+GPUI Kit / Component / Base 0.7.1, Copyright Longbridge, Apache License 2.0.
+https://github.com/longbridge/gpui-kit
+
+Lucide icons use the ISC License. Feather-derived icons use the MIT License.
+See LICENSE-LUCIDE for the complete icon license and copyright notices.
+
+Karabiner-Elements is a separate installation. Community profiles are
+downloaded on request from the public pqrs-org catalog.
+https://github.com/pqrs-org/KE-complex_modifications
+
+Cargo.lock records the Rust dependencies. Each retains its own license.
+Tactpair includes no device firmware or vendor update tools.

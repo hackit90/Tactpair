@@ -1,0 +1,38 @@
+[package]
+name = "mac-peripheral-studio"
+version = "5.0.0"
+description = "Tactpair for macOS — keyboard layouts and mouse controls"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+default-run = "mac-peripheral-studio"
+
+[features]
+preview-only = []
+device-preview = ["preview-only"]
+ui-test = ["gpui-kit/test-support"]
+
+[dependencies]
+gpui-kit = "=0.7.1"
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+plist = "1"
+sha2 = "0.10"
+fs2 = "0.4"
+uuid = { version = "1", features = ["v4", "serde"] }
+base64 = "0.22"
+tempfile = "3"
+objc2 = "0.6"
+objc2-foundation = { version = "0.3", features = ["NSError", "NSString", "NSAutoreleasePool"] }
+objc2-service-management = { version = "0.3", features = ["SMAppService"] }
+objc2-app-kit = { version = "0.3", features = ["NSStatusBar", "NSStatusItem", "NSStatusBarButton", "NSMenu", "NSMenuItem", "NSButton", "NSControl", "NSApplication"] }
+
+[profile.dev]
+debug = 0
+strip = false
+incremental = true
+
+[profile.release]
+opt-level = 2
+strip = false

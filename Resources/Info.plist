@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>CFBundleDevelopmentRegion</key><string>en</string>
+  <key>CFBundleExecutable</key><string>Tactpair</string>
+  <key>CFBundleIconFile</key><string>AppIcon</string>
+  <key>CFBundleIdentifier</key><string>org.tactpair.studio</string>
+  <key>CFBundleName</key><string>Tactpair</string>
+  <key>CFBundleDisplayName</key><string>Tactpair</string>
+  <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleShortVersionString</key><string>5.0.0</string>
+  <key>CFBundleVersion</key><string>500</string>
+  <key>CFBundleLocalizations</key><array><string>en</string></array>
+  <key>LSMinimumSystemVersion</key><string>14.0</string>
+  <key>NSHighResolutionCapable</key><true/>
+  <key>NSPrincipalClass</key><string>NSApplication</string>
+  <key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
+  <key>MPSDistributionChannel</key><string>DeveloperID</string>
+  <key>MPSImplementation</key><string>Rust-GPUI</string>
+</dict></plist>

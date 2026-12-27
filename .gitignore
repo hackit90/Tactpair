@@ -1,0 +1,35 @@
+# Local builds, generated evidence and packaging
+/target/
+/build/
+/dist/
+/validation/
+/work/
+/outputs/
+/.verification/
+/.dashboard/
+*.app/
+*.dSYM/
+*.dmg
+*.zip
+*.pkg
+*.log
+.DS_Store
+__pycache__/
+
+# Local settings, device data and signing material
+.env
+.env.*
+*.p12
+*.p8
+*.pem
+*.key
+*.mobileprovision
+*.provisionprofile
+*.keychain*
+*.cer
+*.der
+*.pfx
+*.kubeconfig
+karabiner.json
+studio-v*.json
+karabiner-transaction.json
