@@ -2,7 +2,20 @@
 
 # Tactpair
 
-Set up an **Endgame Gear KB65HE** and a **Glorious Model D- Wireless** on an Apple silicon Mac. Remap keys and mouse buttons, adjust the mouse lighting, and test the result in one native window.
+**Keyboard and mouse controls for Apple Silicon Macs.** Tactpair is for people who use an **Endgame Gear KB65HE**, a **Glorious Model D- Wireless**, or both on macOS 14 or later. Set up Mac shortcuts, customize mouse buttons and lighting, and test your input in one native app.
+
+## Will it work with my setup?
+
+| Your setup | What you can do |
+| --- | --- |
+| **Endgame Gear KB65HE** (original model) | Swap Windows and Alt for Option and Command, correct the ISO angle-bracket key, and configure Print Screen, Home and End. The diagram uses a Swiss ISO keyboard. |
+| **Glorious Model D- Wireless** | Remap wheel click and side buttons. Read battery, onboard profile and firmware. Adjust click debounce and RGB lighting. Use a USB data cable for the tested connection. |
+| **Both devices** | Save keyboard and mouse layouts together, switch profiles and check twelve input signals. |
+| **No supported device yet** | Try the demo using sample devices without changing your settings. |
+
+**Requirements** — Apple Silicon (M-series), macOS 14 or later and [Karabiner-Elements](https://karabiner-elements.pqrs.org/) for remapping. The current build script targets arm64. Other Endgame Gear and Glorious models, including the KB65HE 8K, are outside the tested hardware list. The wireless receiver has not been verified.
+
+[Build the app](#try-it-first) · [Firmware checks](#firmware) · [Privacy](#local-data) · [Apache-2.0](LICENSE)
 
 ![Tactpair's Devices page with a keyboard and a mouse in demo mode](docs/screenshots/devices.png)
 
@@ -10,7 +23,14 @@ Set up an **Endgame Gear KB65HE** and a **Glorious Model D- Wireless** on an App
 
 ## Try it first
 
-This is a **source release**. Build on Apple silicon with macOS 14 or later, Xcode Command Line Tools, Python 3 and [rustup](https://rustup.rs/). Run the following in the repository root.
+Version 5.0.0 is a **source release**. Build locally with Xcode Command Line Tools, Python 3 and [rustup](https://rustup.rs/). Download the [release source](https://github.com/hackit90/Tactpair/releases/tag/v5.0.0) or clone the repository.
+
+```sh
+git clone --branch v5.0.0 --depth 1 https://github.com/hackit90/Tactpair.git
+cd Tactpair
+```
+
+From the project folder, build the demo first.
 
 ```sh
 rustup toolchain install 1.99.0 --profile minimal --component clippy,rustfmt
@@ -29,7 +49,7 @@ The device preview queries USB and reads the selected Karabiner profile. It simu
 
 ## Use your devices
 
-Install [Karabiner-Elements](https://karabiner-elements.pqrs.org/) and finish its driver setup for remapping. For the mouse, start with a USB data cable. The receiver path has less hardware coverage. Quit other utilities managing the same devices or rules before starting the regular app.
+Install [Karabiner-Elements](https://karabiner-elements.pqrs.org/) and finish its driver setup for remapping. For the mouse, start with a USB data cable. Quit other utilities managing the same devices or rules before starting the regular app.
 
 ```sh
 bash scripts/build_app.sh
